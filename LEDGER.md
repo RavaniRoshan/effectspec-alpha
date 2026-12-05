@@ -13,7 +13,7 @@ event build window beginning December 14. No organizer approval is claimed. See 
 | G3 product core | Pass | Evaluator, export/verify, recovery controller, one-command demo |
 | G4 evidence experience | Pass | Version diff, static gallery, paired benchmark (120 episodes/policy) |
 | G5 feature freeze | Pass | Security cases, benchmark, docs, `npm run verify:release` PASS |
-| G6 release ready | Partial | Clean install and repeated demo verified; 10-run rehearsal, silent demo clip, public repo, narrated video upload and user trials remain human steps |
+| G6 release ready | Partial | Published public repo and clean-clone verify pass; narrated video upload, user trials and a second-human checkout remain human steps |
 | G7 submission | Prepared only | Submission bundle prepared; no registration, publishing or form submission performed |
 
 ## Task ledger
@@ -114,14 +114,28 @@ evidence seeds and use the earliest validity bound.
 - Held-out seeds `101–105` remain frozen; calibration never reads them.
 - Submission artifacts regenerated from this benchmark.
 
+## Pushed release and clean-clone verification
+
+2026-12-05T14:28Z, public repository `https://github.com/RavaniRoshan/effectspec`:
+
+- `56c1d17` — hardening, export safety, submission verifier, and 10-seed calibration.
+- `3516b64` — release bundle and public repository URL.
+- Clean clone of `3516b64`: `npm ci` exit 0; `npm run verify:release` exit 0 at
+  2026-12-05T14:28:35Z (nine gates); `npm run verify:submission` exit 0 (27 artifacts, 3 demo runs,
+  release SHA `56c1d17`). The verifier warns that the bundle SHA is the code commit, not the
+  later bundle-recording commit; that is expected.
+- The clean checkout was performed by the agent, not a second human. G6 still requires a human
+  checkout and user trials.
+
 ## Release commits
 
 - Code and evidence release: `e2fa640b12b64621d08a4e917c913e0cb649e067`
 - Submission bundle and ledger: `36aec722bea4d66f94dd3156f612aefa349d1013` (note: `submission/release.json`
   records the code release SHA above)
-- Working tree at 2026-12-05T13:01Z: post-release export hardening on HEAD `e70dcce`; no commit or
-  push was performed.
-- Push, public repository, video upload and submission are human steps.
+- Post-release hardening and calibration: `56c1d17576b781f286920c237369fed42e5b40a6`
+- Release bundle update: `3516b64` (records `56c1d17`)
+- Public repository: https://github.com/RavaniRoshan/effectspec
+- Narrated video upload, HackerSquad submission, receipt and eligibility confirmation are human steps.
 
 ## Files outside this repository
 
