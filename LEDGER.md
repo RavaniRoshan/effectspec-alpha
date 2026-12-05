@@ -141,6 +141,9 @@ The page is static sample evidence and never runs tools.
   records the code release SHA above)
 - Post-release hardening and calibration: `56c1d17576b781f286920c237369fed42e5b40a6`
 - Release bundle update: `3516b64` (records `56c1d17`)
+- Push and clean-clone records: `cbadc2c`
+- GitHub Pages workflow: `d80509f`
+- Live gallery links and deployment record: `ebcc95f`
 - Public repository: https://github.com/RavaniRoshan/effectspec
 - Narrated video upload, HackerSquad submission, receipt and eligibility confirmation are human steps.
 
