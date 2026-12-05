@@ -127,6 +127,13 @@ evidence seeds and use the earliest validity bound.
 - The clean checkout was performed by the agent, not a second human. G6 still requires a human
   checkout and user trials.
 
+## Public static gallery
+
+2026-12-05T14:38Z: GitHub Pages deployed from `.github/workflows/pages.yml` at
+https://ravaniroshan.github.io/effectspec/. HTTP 200 for the page and `data/index.json`; the gallery
+reports `sample: true`, 3 runs and benchmark evidence. CI and Pages runs for `d80509f` both passed.
+The page is static sample evidence and never runs tools.
+
 ## Release commits
 
 - Code and evidence release: `e2fa640b12b64621d08a4e917c913e0cb649e067`

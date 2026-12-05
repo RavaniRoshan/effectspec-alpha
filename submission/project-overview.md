@@ -38,6 +38,7 @@ EffectSpec is a local-first reliability contract lab:
 - Reference recovery controller with duplicate, completion and unknown outcomes.
 - Paired benchmark: 120 synthetic episodes per policy, independent oracle metrics.
 - Read-only static evidence gallery with keyboard-accessible tables and status text.
+- Public sample gallery: https://ravaniroshan.github.io/effectspec/ (static, synthetic, no runner).
 
 ## Sample outcome
 

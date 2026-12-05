@@ -11,6 +11,8 @@ recovery controller can actually use.
 Status: event prototype. Synthetic sandbox only. Not a payment system, not production-certified, not a
 guarantee of exactly-once execution.
 
+Live sample gallery: <https://ravaniroshan.github.io/effectspec/> (static synthetic evidence only).
+
 ## What it does
 
 1. **Discover** real HTTP and MCP tool metadata over loopback; declared annotations stay separate and

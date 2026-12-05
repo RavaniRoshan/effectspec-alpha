@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-05T14:27:09.428Z",
+  "generatedAt": "2026-12-05T14:38:55.339Z",
   "files": [
     {
       "path": "submission/README.md",
-      "sha256": "584e0fb62d2018ecd2221afa492ec32df0bd154ffe0cfe72514be18bd1f731d9",
-      "bytes": 2748
+      "sha256": "3860bbbcef69431b41e5d36b69fd6a0c03db1d01d161a9eb47cf336acde75e67",
+      "bytes": 2878
     },
     {
       "path": "submission/benchmark/bench-manifest.json",
@@ -113,8 +113,8 @@
     },
     {
       "path": "submission/project-overview.md",
-      "sha256": "bbb1fa570a7efa47a01a5ac8cdc50202c2e40acfc1a74712321beb8b91b7ca6f",
-      "bytes": 2946
+      "sha256": "4cf281adca1cf48092e815c126f86a50750d481fdd58b3fc94d6b74664c624cf",
+      "bytes": 3046
     },
     {
       "path": "submission/recording/demo-transcript.txt",

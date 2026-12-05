@@ -14,6 +14,7 @@ and the final form.
 | Team, track, coding agent, model option | `submission/README.md` (this file) | **Human fills**: names, track, registered option |
 | Private redacted Nexus proof per teammate | `submission/nexus-evidence-checklist.md` | **Human collects** via the designated private channel |
 | Prior work and AI assistance disclosure | `submission/prior-work-disclosure.md` | Ready; human reviews |
+| Public static gallery (optional) | https://ravaniroshan.github.io/effectspec/ | **Published**; synthetic sample evidence only |
 | Benchmark protocol, raw results, hashes | `submission/release.json`, `submission/benchmark-hashes.json`, `.effectspec/bench/` | Generated from the local release |
 | Submission receipt and timestamp | — | **Human saves** after submitting |
 
