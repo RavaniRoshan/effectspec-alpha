@@ -9,7 +9,7 @@ and the final form.
 | Official requirement | Artifact | Status |
 |---|---|---|
 | Project overview (user, problem, approach) | `submission/project-overview.md` | Ready |
-| Public GitHub repository | Local git repository at the repo root | **Human step**: review rules, create/publish, record URL |
+| Public GitHub repository | https://github.com/RavaniRoshan/effectspec | **Published**; confirm eligibility before submitting |
 | Demo video on HackerSquad | `submission/demo-script.md`, `submission/recording-kit.md`, `submission/recording/demo.cast` | **Human step**: record/upload; kit and real cast provided |
 | Team, track, coding agent, model option | `submission/README.md` (this file) | **Human fills**: names, track, registered option |
 | Private redacted Nexus proof per teammate | `submission/nexus-evidence-checklist.md` | **Human collects** via the designated private channel |
