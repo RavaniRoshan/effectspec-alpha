@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 test("landing page shows sample evidence and run table", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Know what your tools");
-  await expect(page.getByText("Sample run · synthetic sandbox")).toBeVisible();
+  await expect(page.getByText("Pre-event alpha · synthetic sample")).toBeVisible();
   await expect(page.getByRole("table", { name: /Sample synthetic runs/i })).toBeVisible();
   await expect(page.getByRole("link", { name: /View the benchmark/i })).toHaveCount(0);
 });

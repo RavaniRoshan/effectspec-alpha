@@ -51,6 +51,25 @@ async function walk(dir: string, output: string[]): Promise<void> {
   }
 }
 
+function repoUrlFromRemote(): string | null {
+  try {
+    const remote = execSync("git remote get-url origin", {
+      cwd: repoRoot,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    }).trim();
+    if (remote.startsWith("git@github.com:")) {
+      return `https://github.com/${remote.slice("git@github.com:".length).replace(/\.git$/, "")}`;
+    }
+    if (remote.startsWith("https://github.com/")) {
+      return remote.replace(/\.git$/, "");
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
 async function main(): Promise<void> {
   await fs.mkdir(submissionDir, { recursive: true });
   const releaseSha = (() => {
@@ -115,7 +134,7 @@ async function main(): Promise<void> {
     demo: demoSummary,
     artifacts,
     humanOnly: {
-      repoUrl: null,
+      repoUrl: repoUrlFromRemote(),
       videoUrl: null,
       hackerSquadIntake: null,
       teamAndTrack: null,

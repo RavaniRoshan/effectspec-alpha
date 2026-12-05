@@ -4,17 +4,20 @@ This directory maps the local release to the official submission fields. It is p
 submitted. The human submitter owns registration, consent, credentials, private evidence, publishing
 and the final form.
 
+> **Pre-event alpha rehearsal.** This bundle is a test artifact, not the official submission. The
+> event repository will be created fresh during the authorized Dec 14 window.
+
 ## Field map
 
 | Official requirement | Artifact | Status |
 |---|---|---|
 | Project overview (user, problem, approach) | `submission/project-overview.md` | Ready |
-| Public GitHub repository | https://github.com/RavaniRoshan/effectspec | **Published**; confirm eligibility before submitting |
+| Public GitHub repository | https://github.com/RavaniRoshan/effectspec-alpha | **Alpha rehearsal**; not the event submission |
 | Demo video on HackerSquad | `submission/demo-script.md`, `submission/recording-kit.md`, `submission/recording/demo.cast` | **Human step**: record/upload; kit and real cast provided |
 | Team, track, coding agent, model option | `submission/README.md` (this file) | **Human fills**: names, track, registered option |
 | Private redacted Nexus proof per teammate | `submission/nexus-evidence-checklist.md` | **Human collects** via the designated private channel |
 | Prior work and AI assistance disclosure | `submission/prior-work-disclosure.md` | Ready; human reviews |
-| Public static gallery (optional) | https://ravaniroshan.github.io/effectspec/ | **Published**; synthetic sample evidence only |
+| Public static gallery (optional) | https://ravaniroshan.github.io/effectspec-alpha/ | **Alpha sample evidence**; not the event submission |
 | Benchmark protocol, raw results, hashes | `submission/release.json`, `submission/benchmark-hashes.json`, `.effectspec/bench/` | Generated from the local release |
 | Submission receipt and timestamp | — | **Human saves** after submitting |
 

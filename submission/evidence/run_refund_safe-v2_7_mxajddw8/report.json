@@ -1,6 +1,6 @@
 {
   "schemaVersion": "effectspec.report.v0.1",
-  "runId": "run_refund_safe-v2_7_mxag5lld",
+  "runId": "run_refund_safe-v2_7_mxajddw8",
   "runStatus": "completed",
   "scope": {
     "providerId": "effectspec.fixtures",
@@ -38,9 +38,9 @@
     "evidenceSeeds": [
       7
     ],
-    "runId": "run_refund_safe-v2_7_mxag5lld",
-    "createdAt": "2026-12-05T13:27:04.081Z",
-    "validUntil": "2026-12-06T13:27:04.081Z"
+    "runId": "run_refund_safe-v2_7_mxajddw8",
+    "createdAt": "2026-12-05T14:57:06.201Z",
+    "validUntil": "2026-12-06T14:57:06.201Z"
   },
   "scenarios": [
     {

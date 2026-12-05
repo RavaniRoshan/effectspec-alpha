@@ -1,4 +1,9 @@
-# EffectSpec
+# EffectSpec alpha
+
+> **Pre-event alpha prototype / test subject.** Built on 2026-12-05 as a rehearsal, before the
+> authorized event build window beginning 2026-12-14. This is **not** the official hackathon
+> submission. The event repository will be created fresh during the window. No organizer approval
+> is claimed.
 
 **Know what your tools actually do when a call fails.**
 
@@ -8,10 +13,11 @@ timeout, and a read path can be stale. EffectSpec runs controlled experiments ag
 loopback fixtures, reads an independent ledger, and exports a version-scoped contract a conservative
 recovery controller can actually use.
 
-Status: event prototype. Synthetic sandbox only. Not a payment system, not production-certified, not a
-guarantee of exactly-once execution.
+Status: pre-event alpha prototype. Synthetic sandbox only. Not a payment system, not
+production-certified, not a guarantee of exactly-once execution.
 
-Live sample gallery: <https://ravaniroshan.github.io/effectspec/> (static synthetic evidence only).
+Live sample gallery: <https://ravaniroshan.github.io/effectspec-alpha/> (static synthetic evidence
+only).
 
 ## What it does
 

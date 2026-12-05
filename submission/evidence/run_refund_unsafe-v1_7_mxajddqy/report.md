@@ -1,22 +1,22 @@
-# EffectSpec run run_refund_safe-v2_7_mxag5lld
+# EffectSpec run run_refund_unsafe-v1_7_mxajddqy
 
 Status: **completed**
 
 - Fixture operation: `issue_refund`
-- Service version: `safe-v2`
+- Service version: `unsafe-v1`
 - Protocol: `http`
 - Scenario suite: `core`
-- Contract: `28b55645c63e383c00e2e9b640d1246088bdb5f91873cb9e479593d345eea6fd`
+- Contract: `12c44ed22d5d8520423a604af245030447f34e326b22ba981e0cb44eaf915159`
 
 ## Claim verdicts
 
 | Claim | Status | Evidence | Unknown reasons |
 |---|---|---|---|
-| C01 | verified_in_scope | 9 | - |
+| C01 | failed | 9 | - |
 | C02 | verified_in_scope | 3 | - |
 | C03 | verified_in_scope | 8 | - |
 | C04 | verified_in_scope | 8 | - |
-| C05 | verified_in_scope | 3 | - |
+| C05 | failed | 3 | - |
 | C06 | verified_in_scope | 3 | - |
 | C08 | verified_in_scope | 7 | - |
 
@@ -26,11 +26,11 @@ Status: **completed**
 |---|---|---|---|---|---|
 | F01 | completed | 1 | 0 | false | 2/2 |
 | F01R | completed | 1 | 0 | false | 3/3 |
-| F02 | completed | 1 | 0 | false | 2/2 |
+| F02 | completed | 2 | 0 | false | 1/2 |
 | F03 | completed | 1 | 0 | true | 3/3 |
 | F04 | completed | 1 | 0 | true | 3/3 |
-| F05 | completed | 1 | 0 | false | 2/2 |
-| F06 | completed | 1 | 0 | false | 2/2 |
+| F05 | completed | 2 | 0 | false | 1/2 |
+| F06 | completed | 2 | 0 | false | 0/2 |
 | F07 | completed | 2 | 0 | false | 2/2 |
 | F08 | completed | 0 | 0 | true | 3/3 |
 | F08L | completed | 1 | 0 | true | 3/3 |

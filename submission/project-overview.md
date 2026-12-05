@@ -1,4 +1,7 @@
-# EffectSpec — project overview
+# EffectSpec alpha — project overview
+
+> Pre-event alpha rehearsal. Not the official hackathon submission; the event repository will be
+> created fresh during the authorized Dec 14 window.
 
 ## Intended user
 
@@ -38,7 +41,7 @@ EffectSpec is a local-first reliability contract lab:
 - Reference recovery controller with duplicate, completion and unknown outcomes.
 - Paired benchmark: 120 synthetic episodes per policy, independent oracle metrics.
 - Read-only static evidence gallery with keyboard-accessible tables and status text.
-- Public sample gallery: https://ravaniroshan.github.io/effectspec/ (static, synthetic, no runner).
+- Public sample gallery: https://ravaniroshan.github.io/effectspec-alpha/ (static, synthetic, no runner).
 
 ## Sample outcome
 

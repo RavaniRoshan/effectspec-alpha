@@ -77,6 +77,15 @@ of reasons. The aggregate scope records all seeds and uses the earliest validity
 seeds `101–105` remain frozen and are never used for calibration. This replaces the earlier
 single-seed calibration rather than hiding it.
 
+## ADR-013 — The public repository is an alpha test subject
+
+Date: 2026-12-05. The published repository is named `effectspec-alpha` and is explicitly marked as a
+pre-event rehearsal, not the official hackathon submission. The README, `PRE_EVENT_NOTICE.md`,
+submission bundle and dashboard all say so. The actual event repository will be created fresh during
+the authorized window beginning 2026-12-14, with its own history and contributor evidence. This
+keeps the rehearsal artifact clearly separated from the submission and prevents it being mistaken
+for event work.
+
 ## Deviations and limitations
 
 - Calibration aggregates development seeds `1–10`; the benchmark still uses a finite synthetic scope

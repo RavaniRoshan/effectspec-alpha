@@ -3,8 +3,8 @@
   "runs": [
     {
       "variant": "unsafe-v1",
-      "runId": "run_refund_unsafe-v1_7_mxag5lfd",
-      "dir": ".effectspec/demo/run_refund_unsafe-v1_7_mxag5lfd",
+      "runId": "run_refund_unsafe-v1_7_mxajddqy",
+      "dir": ".effectspec/demo/run_refund_unsafe-v1_7_mxajddqy",
       "status": "completed",
       "claims": {
         "C01": "failed",
@@ -24,8 +24,8 @@
     },
     {
       "variant": "safe-v2",
-      "runId": "run_refund_safe-v2_7_mxag5lld",
-      "dir": ".effectspec/demo/run_refund_safe-v2_7_mxag5lld",
+      "runId": "run_refund_safe-v2_7_mxajddw8",
+      "dir": ".effectspec/demo/run_refund_safe-v2_7_mxajddw8",
       "status": "completed",
       "claims": {
         "C01": "verified_in_scope",
@@ -45,8 +45,8 @@
     },
     {
       "variant": "regressed-v3",
-      "runId": "run_refund_regressed-v3_7_mxag5lpq",
-      "dir": ".effectspec/demo/run_refund_regressed-v3_7_mxag5lpq",
+      "runId": "run_refund_regressed-v3_7_mxajde0p",
+      "dir": ".effectspec/demo/run_refund_regressed-v3_7_mxajde0p",
       "status": "completed",
       "claims": {
         "C01": "failed",

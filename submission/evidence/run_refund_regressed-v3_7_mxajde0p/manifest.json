@@ -1,6 +1,6 @@
 {
   "schemaVersion": "effectspec.manifest.v0.1",
-  "runId": "run_refund_regressed-v3_7_mxag5lpq",
+  "runId": "run_refund_regressed-v3_7_mxajde0p",
   "files": [
     {
       "relativePath": "events.jsonl",
@@ -14,17 +14,17 @@
     },
     {
       "relativePath": "report.json",
-      "sha256": "1e42b8984e28fecfd733ec94329a35ac62adb99ed2845cd4f3f2f3701b9a6778",
+      "sha256": "7ed012f6cb9706a125568815236887a08a2d7cfed9b1cb4d660f7a1a388c517a",
       "bytes": 20760
     },
     {
       "relativePath": "contract.json",
-      "sha256": "746eb40e26a3e7973ffe359391e2dea0ba4612a01cf6cc13e32c262c024d47ad",
+      "sha256": "acc01b660f7ee57ae114671589fa9614aa5e701e952ddba64912f611296fc863",
       "bytes": 7685
     },
     {
       "relativePath": "report.md",
-      "sha256": "a7ece78ce0d8e150f77ad97e942355c889a3ed3b47d50872bba2d09c714c183f",
+      "sha256": "abeacaf1f89cfba0a337929768471e1b3979a26f3851114381149e0df10507bb",
       "bytes": 1548
     },
     {
@@ -38,10 +38,10 @@
       "bytes": 138
     }
   ],
-  "logicalDigest": "9ce6b75265b4442349c3ae2ef2796ac1826e9afc4c68d33d8622b144a6b204c2",
+  "logicalDigest": "cf7f268480b85babe7736b6ce2f78f518745e88d7d2016d38729af6046a43a5b",
   "toolVersions": {
     "node": "v24.21.0",
     "effectspec": "0.1.0"
   },
-  "finalizedAt": "2026-12-05T13:27:04.373Z"
+  "finalizedAt": "2026-12-05T14:57:06.499Z"
 }

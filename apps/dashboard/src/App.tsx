@@ -140,7 +140,7 @@ function Landing({ data, navigate }: { data: Data; navigate: (route: string) => 
   return (
     <>
       <section className="hero">
-        <p className="eyebrow">Local-first reliability lab</p>
+        <p className="eyebrow">Pre-event alpha prototype · local-first reliability lab</p>
         <h1>Know what your tools actually do when a call fails.</h1>
         <p className="lede">
           A response is not proof of a business effect. EffectSpec runs controlled loopback
@@ -517,7 +517,7 @@ export default function App() {
       <header className="topbar">
         <a className="brand" href="#/">
           <span className="brand-mark" aria-hidden="true" />
-          EffectSpec
+          EffectSpec alpha
         </a>
         <nav aria-label="Main">
           <a href="#/">Overview</a>
@@ -526,7 +526,7 @@ export default function App() {
           <a href="#/docs">Docs</a>
         </nav>
         <div className="topbar-meta">
-          <span className="sample-chip">synthetic sample</span>
+          <span className="sample-chip">alpha · synthetic sample</span>
           <button
             className="button small"
             onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
@@ -560,6 +560,9 @@ export default function App() {
       </main>
 
       <footer>
+        <p>
+          Pre-event alpha prototype · not the official hackathon submission · synthetic evidence only.
+        </p>
         <p>{data?.disclaimer ?? "EffectSpec sample gallery."}</p>
         <p className="muted">
           Generated {data ? new Date(data.generatedAt).toLocaleString() : "—"} · contract format

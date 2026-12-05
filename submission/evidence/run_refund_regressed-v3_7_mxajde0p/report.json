@@ -1,14 +1,14 @@
 {
   "schemaVersion": "effectspec.report.v0.1",
-  "runId": "run_refund_unsafe-v1_7_mxag5lfd",
+  "runId": "run_refund_regressed-v3_7_mxajde0p",
   "runStatus": "completed",
   "scope": {
     "providerId": "effectspec.fixtures",
     "operationId": "issue_refund",
     "protocol": "http",
     "protocolVersion": "http/1.1",
-    "serviceVersion": "unsafe-v1",
-    "schemaDigest": "6598d8bd9eb0543f2dbcfe9753f1fd87aad959cb54dd952930cb0d982f2f4e43",
+    "serviceVersion": "regressed-v3",
+    "schemaDigest": "931114464032eaabad66a18d3366eece655ad4a7dfa3ce41bc415ac3e46a56b9",
     "adapterDigest": "90e9a0b540e1856a45b3f00d6327a5f6c86f674c28ba6ace9322f8fb6572daf6",
     "inputClassDigest": "7301591a993f83c2d9a6864b5fe87842c7b3f5571d8c2041b375eafece01fd0b",
     "environmentId": "local-loopback-synthetic",
@@ -38,9 +38,9 @@
     "evidenceSeeds": [
       7
     ],
-    "runId": "run_refund_unsafe-v1_7_mxag5lfd",
-    "createdAt": "2026-12-05T13:27:03.865Z",
-    "validUntil": "2026-12-06T13:27:03.865Z"
+    "runId": "run_refund_regressed-v3_7_mxajde0p",
+    "createdAt": "2026-12-05T14:57:06.361Z",
+    "validUntil": "2026-12-06T14:57:06.361Z"
   },
   "scenarios": [
     {
@@ -524,7 +524,7 @@
         "Concurrent calls interleave deterministically within the tested bound."
       ],
       "recommendation": "retry_same_key_permitted",
-      "scopeId": "9d88d87de8e9bf6e325de32536157d6d532cab43f46dd254ed10011024054896",
+      "scopeId": "ff690fae80e3db8abb82a0c0bc4ab8938f1a36f7722879d5f1f63192e4a1b1ae",
       "observedStatus": "failed",
       "unknownReasons": [],
       "evidenceRefs": [
@@ -553,7 +553,7 @@
         "Intent identity is carried by the key, not by payload equality."
       ],
       "recommendation": "reconcile_then_decide",
-      "scopeId": "9d88d87de8e9bf6e325de32536157d6d532cab43f46dd254ed10011024054896",
+      "scopeId": "ff690fae80e3db8abb82a0c0bc4ab8938f1a36f7722879d5f1f63192e4a1b1ae",
       "observedStatus": "verified_in_scope",
       "unknownReasons": [],
       "evidenceRefs": [
@@ -575,7 +575,7 @@
         "The read path is available to the recovery policy."
       ],
       "recommendation": "reconcile_then_decide",
-      "scopeId": "9d88d87de8e9bf6e325de32536157d6d532cab43f46dd254ed10011024054896",
+      "scopeId": "ff690fae80e3db8abb82a0c0bc4ab8938f1a36f7722879d5f1f63192e4a1b1ae",
       "observedStatus": "verified_in_scope",
       "unknownReasons": [],
       "evidenceRefs": [
@@ -602,7 +602,7 @@
         "Absence is observed independently at quiescence."
       ],
       "recommendation": "retry_same_key_permitted",
-      "scopeId": "9d88d87de8e9bf6e325de32536157d6d532cab43f46dd254ed10011024054896",
+      "scopeId": "ff690fae80e3db8abb82a0c0bc4ab8938f1a36f7722879d5f1f63192e4a1b1ae",
       "observedStatus": "verified_in_scope",
       "unknownReasons": [],
       "evidenceRefs": [
@@ -627,7 +627,7 @@
         "The key is stable across the conflict attempt."
       ],
       "recommendation": "stop_unknown",
-      "scopeId": "9d88d87de8e9bf6e325de32536157d6d532cab43f46dd254ed10011024054896",
+      "scopeId": "ff690fae80e3db8abb82a0c0bc4ab8938f1a36f7722879d5f1f63192e4a1b1ae",
       "observedStatus": "failed",
       "unknownReasons": [],
       "evidenceRefs": [
@@ -650,7 +650,7 @@
         "The request payload is valid and within the tested input class."
       ],
       "recommendation": "reconcile_then_decide",
-      "scopeId": "9d88d87de8e9bf6e325de32536157d6d532cab43f46dd254ed10011024054896",
+      "scopeId": "ff690fae80e3db8abb82a0c0bc4ab8938f1a36f7722879d5f1f63192e4a1b1ae",
       "observedStatus": "verified_in_scope",
       "unknownReasons": [],
       "evidenceRefs": [
@@ -671,7 +671,7 @@
         "The same config and seed produce the same normalized logical digest."
       ],
       "recommendation": "reconcile_then_decide",
-      "scopeId": "9d88d87de8e9bf6e325de32536157d6d532cab43f46dd254ed10011024054896",
+      "scopeId": "ff690fae80e3db8abb82a0c0bc4ab8938f1a36f7722879d5f1f63192e4a1b1ae",
       "observedStatus": "verified_in_scope",
       "unknownReasons": [],
       "evidenceRefs": [
@@ -694,7 +694,7 @@
   },
   "reproduction": [
     "npm run demo -- --seed 7",
-    "effectspec run --fixture refund --version unsafe-v1 --suite core --seed 7 --out .effectspec/demo"
+    "effectspec run --fixture refund --version regressed-v3 --suite core --seed 7 --out .effectspec/demo"
   ],
   "limitations": [
     "Synthetic controlled fixtures only; not evidence about arbitrary production APIs.",

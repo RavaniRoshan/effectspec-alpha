@@ -66,7 +66,7 @@ Synthetic controlled evaluation. n=120 paired episodes per policy.
     "ticks": 30
   },
   "holdoutRule": "seeds 101-105 frozen before implementation; no tuning on held-out outcomes",
-  "commit": "e70dccebc96d552e8fe795985ba4c533d576b017",
+  "commit": "c93d4ee5ebac1855ab33e82e56b0344f662dbf88",
   "environment": {
     "node": "v24.21.0",
     "platform": "linux",
@@ -74,7 +74,7 @@ Synthetic controlled evaluation. n=120 paired episodes per policy.
     "cpuCount": 16,
     "totalMemoryBytes": 8019382272
   },
-  "wallMs": 3591
+  "wallMs": 2675
 }
 ```
 
