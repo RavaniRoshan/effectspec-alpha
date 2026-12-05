@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "effectspec.manifest.v0.1",
+  "runId": "run_refund_safe-v2_7_mxad01jo",
+  "files": [
+    {
+      "relativePath": "events.jsonl",
+      "sha256": "a68509d85daeb464a4e312e02734be23c66c0086d555eb6cb865237e8eb439bb",
+      "bytes": 1531
+    },
+    {
+      "relativePath": "oracle.jsonl",
+      "sha256": "bad62cf4aa2065e74a56f81c0873c29a47e45cb2822f13c601bd927c6f47b7f4",
+      "bytes": 3654
+    },
+    {
+      "relativePath": "report.json",
+      "sha256": "367bdf80aa2df7fd584b606d2053e2f312e08dd0976c04e62f1874ac98a94d14",
+      "bytes": 20603
+    },
+    {
+      "relativePath": "contract.json",
+      "sha256": "def2d3f187eaa6a0738ea9fd97aba6e721e596541d86b81ff3b48aac3e277a86",
+      "bytes": 7553
+    },
+    {
+      "relativePath": "report.md",
+      "sha256": "2621da9ada73cd1f6fadc4bfd1641bb77cc92e052b121b2d72c9a0f64129f269",
+      "bytes": 1560
+    },
+    {
+      "relativePath": "summary.json",
+      "sha256": "641caed4dd410807bc96ddfc73561f88f5936cc13949d55ac15d102619885cee",
+      "bytes": 70
+    },
+    {
+      "relativePath": "reproduction.json",
+      "sha256": "37ecd0bde1c759deb02d415a95da7311d4a55aa29be207cb0747eb8a738d59ee",
+      "bytes": 133
+    }
+  ],
+  "logicalDigest": "1657a49f908b30246869f77b8a04f425f214902bb147532e229118101631ce1b",
+  "toolVersions": {
+    "node": "v24.21.0",
+    "effectspec": "0.1.0"
+  },
+  "finalizedAt": "2026-12-05T11:58:46.062Z"
+}

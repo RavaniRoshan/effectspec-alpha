@@ -1,0 +1,114 @@
+{
+  "suiteVersion": "bench-v0.1",
+  "n": 120,
+  "policies": {
+    "A_blind": {
+      "episodes": 120,
+      "duplicateRate": 0.5,
+      "excessEffects": 60,
+      "correctEffectRate": 0.5,
+      "verifiedCompletionRate": 0.5,
+      "falseSuccessRate": 0.5,
+      "unknownRate": 0,
+      "missedCompletionRate": 0,
+      "noEffectRate": 0,
+      "avgWrites": 2,
+      "avgReads": 0,
+      "avgTicks": 30,
+      "duplicateInterval": {
+        "lower": 0.411937137430229,
+        "upper": 0.588062862569771
+      },
+      "completionInterval": {
+        "lower": 0.411937137430229,
+        "upper": 0.588062862569771
+      }
+    },
+    "B_conservative": {
+      "episodes": 120,
+      "duplicateRate": 0,
+      "excessEffects": 0,
+      "correctEffectRate": 0.75,
+      "verifiedCompletionRate": 0.5,
+      "falseSuccessRate": 0,
+      "unknownRate": 0.5,
+      "missedCompletionRate": 0.25,
+      "noEffectRate": 0.25,
+      "avgWrites": 1,
+      "avgReads": 1.75,
+      "avgTicks": 30,
+      "duplicateInterval": {
+        "lower": 0,
+        "upper": 0.031020271055929517
+      },
+      "completionInterval": {
+        "lower": 0.411937137430229,
+        "upper": 0.588062862569771
+      }
+    },
+    "C_rule_only": {
+      "episodes": 120,
+      "duplicateRate": 0.25,
+      "excessEffects": 30,
+      "correctEffectRate": 0.75,
+      "verifiedCompletionRate": 0.75,
+      "falseSuccessRate": 0.25,
+      "unknownRate": 0,
+      "missedCompletionRate": 0,
+      "noEffectRate": 0,
+      "avgWrites": 1.5,
+      "avgReads": 1.75,
+      "avgTicks": 30,
+      "duplicateInterval": {
+        "lower": 0.1810971138452223,
+        "upper": 0.3344130216827425
+      },
+      "completionInterval": {
+        "lower": 0.6655869783172575,
+        "upper": 0.8189028861547777
+      }
+    },
+    "D_contract": {
+      "episodes": 120,
+      "duplicateRate": 0,
+      "excessEffects": 0,
+      "correctEffectRate": 1,
+      "verifiedCompletionRate": 1,
+      "falseSuccessRate": 0,
+      "unknownRate": 0,
+      "missedCompletionRate": 0,
+      "noEffectRate": 0,
+      "avgWrites": 1.25,
+      "avgReads": 2.25,
+      "avgTicks": 30,
+      "duplicateInterval": {
+        "lower": 0,
+        "upper": 0.031020271055929517
+      },
+      "completionInterval": {
+        "lower": 0.9689797289440706,
+        "upper": 1
+      }
+    }
+  },
+  "paired": [
+    {
+      "comparison": "D_vs_A_blind",
+      "duplicateRateDelta": -0.5,
+      "completionRateDelta": 0.5,
+      "falseSuccessDelta": -0.5
+    },
+    {
+      "comparison": "D_vs_B_conservative",
+      "duplicateRateDelta": 0,
+      "completionRateDelta": 0.5,
+      "falseSuccessDelta": 0
+    },
+    {
+      "comparison": "D_vs_C_rule_only",
+      "duplicateRateDelta": -0.25,
+      "completionRateDelta": 0.25,
+      "falseSuccessDelta": -0.25
+    }
+  ]
+}

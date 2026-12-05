@@ -1,0 +1,159 @@
+{
+  "seed": 7,
+  "runs": [
+    {
+      "variant": "unsafe-v1",
+      "runId": "run_refund_unsafe-v1_7_mxad01fr",
+      "dir": "/home/shiva/projects/effectspec/.effectspec/demo/run_refund_unsafe-v1_7_mxad01fr",
+      "status": "completed",
+      "claims": {
+        "C01": "failed",
+        "C02": "verified_in_scope",
+        "C03": "verified_in_scope",
+        "C04": "verified_in_scope",
+        "C05": "failed",
+        "C06": "verified_in_scope",
+        "C08": "verified_in_scope"
+      },
+      "summary": {
+        "completed": 10,
+        "verified": 5,
+        "failed": 2,
+        "unknown": 0
+      }
+    },
+    {
+      "variant": "safe-v2",
+      "runId": "run_refund_safe-v2_7_mxad01jo",
+      "dir": "/home/shiva/projects/effectspec/.effectspec/demo/run_refund_safe-v2_7_mxad01jo",
+      "status": "completed",
+      "claims": {
+        "C01": "verified_in_scope",
+        "C02": "verified_in_scope",
+        "C03": "verified_in_scope",
+        "C04": "verified_in_scope",
+        "C05": "verified_in_scope",
+        "C06": "verified_in_scope",
+        "C08": "verified_in_scope"
+      },
+      "summary": {
+        "completed": 10,
+        "verified": 7,
+        "failed": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "variant": "regressed-v3",
+      "runId": "run_refund_regressed-v3_7_mxad01mb",
+      "dir": "/home/shiva/projects/effectspec/.effectspec/demo/run_refund_regressed-v3_7_mxad01mb",
+      "status": "completed",
+      "claims": {
+        "C01": "failed",
+        "C02": "verified_in_scope",
+        "C03": "verified_in_scope",
+        "C04": "verified_in_scope",
+        "C05": "failed",
+        "C06": "verified_in_scope",
+        "C08": "verified_in_scope"
+      },
+      "summary": {
+        "completed": 10,
+        "verified": 5,
+        "failed": 2,
+        "unknown": 0
+      }
+    }
+  ],
+  "regression": {
+    "comparability": "comparable",
+    "transitions": [
+      {
+        "claimId": "C01",
+        "transition": "regression",
+        "oldStatus": "verified_in_scope",
+        "newStatus": "failed"
+      },
+      {
+        "claimId": "C02",
+        "transition": "unchanged",
+        "oldStatus": "verified_in_scope",
+        "newStatus": "verified_in_scope"
+      },
+      {
+        "claimId": "C03",
+        "transition": "unchanged",
+        "oldStatus": "verified_in_scope",
+        "newStatus": "verified_in_scope"
+      },
+      {
+        "claimId": "C04",
+        "transition": "unchanged",
+        "oldStatus": "verified_in_scope",
+        "newStatus": "verified_in_scope"
+      },
+      {
+        "claimId": "C05",
+        "transition": "regression",
+        "oldStatus": "verified_in_scope",
+        "newStatus": "failed"
+      },
+      {
+        "claimId": "C06",
+        "transition": "unchanged",
+        "oldStatus": "verified_in_scope",
+        "newStatus": "verified_in_scope"
+      },
+      {
+        "claimId": "C08",
+        "transition": "unchanged",
+        "oldStatus": "verified_in_scope",
+        "newStatus": "verified_in_scope"
+      }
+    ],
+    "detected": true
+  },
+  "recovery": [
+    {
+      "policy": "blind_retry",
+      "finalOutcome": "confirmed",
+      "effectCount": 2,
+      "duplicate": true,
+      "correctEffect": false,
+      "writes": 2,
+      "reads": 0,
+      "decisionTrace": [
+        "write:1:lost",
+        "retry:2:response:200"
+      ]
+    },
+    {
+      "policy": "conservative",
+      "finalOutcome": "confirmed",
+      "effectCount": 1,
+      "duplicate": false,
+      "correctEffect": true,
+      "writes": 1,
+      "reads": 1,
+      "decisionTrace": [
+        "write:1:lost",
+        "read:1:found"
+      ]
+    },
+    {
+      "policy": "contract",
+      "finalOutcome": "confirmed",
+      "effectCount": 1,
+      "duplicate": false,
+      "correctEffect": true,
+      "writes": 1,
+      "reads": 1,
+      "decisionTrace": [
+        "write:1:lost",
+        "decide:read:reconcile_before_retry",
+        "read:1:found",
+        "decide:confirm:correlated_positive_read"
+      ]
+    }
+  ]
+}

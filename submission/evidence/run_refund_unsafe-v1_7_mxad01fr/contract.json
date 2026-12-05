@@ -1,0 +1,236 @@
+{
+  "formatVersion": "effectspec.v0.1",
+  "contractId": "12c44ed22d5d8520423a604af245030447f34e326b22ba981e0cb44eaf915159",
+  "scope": {
+    "providerId": "effectspec.fixtures",
+    "operationId": "issue_refund",
+    "protocol": "http",
+    "protocolVersion": "http/1.1",
+    "serviceVersion": "unsafe-v1",
+    "schemaDigest": "6598d8bd9eb0543f2dbcfe9753f1fd87aad959cb54dd952930cb0d982f2f4e43",
+    "adapterDigest": "90e9a0b540e1856a45b3f00d6327a5f6c86f674c28ba6ace9322f8fb6572daf6",
+    "inputClassDigest": "7301591a993f83c2d9a6864b5fe87842c7b3f5571d8c2041b375eafece01fd0b",
+    "environmentId": "local-loopback-synthetic",
+    "keyScope": "operation+target",
+    "retentionTicks": 1000,
+    "consistencyModel": "unspecified",
+    "inFlightBoundTicks": 30,
+    "scenarioSuite": "core",
+    "scenarioSuiteVersion": "v0.1",
+    "faultConditions": [
+      "F01",
+      "F01R",
+      "F02",
+      "F03",
+      "F04",
+      "F05",
+      "F06",
+      "F07",
+      "F08",
+      "F08L"
+    ],
+    "testedRanges": {
+      "readLagTicks": "0..4",
+      "lateCommitTicks": "0..10",
+      "quiesceTicks": "30"
+    },
+    "evidenceSeeds": [
+      7
+    ],
+    "runId": "run_refund_unsafe-v1_7_mxad01fr",
+    "createdAt": "2026-12-05T11:58:45.831Z",
+    "validUntil": "2026-12-06T11:58:45.831Z"
+  },
+  "declared": {
+    "idempotent": true,
+    "note": "declared idempotent but duplicate writes are possible",
+    "idempotency-key": "optional"
+  },
+  "claims": [
+    {
+      "claimId": "C01",
+      "statement": "Same logical intent, same key and same canonical payload within the declared window create at most one effect.",
+      "requiredScenarioIds": [
+        "F01",
+        "F02",
+        "F05"
+      ],
+      "assumptions": [
+        "The key is scoped to the tested operation and target.",
+        "Concurrent calls interleave deterministically within the tested bound."
+      ],
+      "recommendation": "retry_same_key_permitted",
+      "scopeId": "9d88d87de8e9bf6e325de32536157d6d532cab43f46dd254ed10011024054896",
+      "observedStatus": "failed",
+      "unknownReasons": [],
+      "evidenceRefs": [
+        "F01",
+        "F01:effect_count_is_one",
+        "F01:effect_correct",
+        "F02",
+        "F02:at_most_one_effect",
+        "F02:first_effect_correct",
+        "F05",
+        "F05:at_most_one_effect",
+        "F05:first_effect_correct"
+      ],
+      "counterexampleRefs": [
+        "F02:at_most_one_effect",
+        "F05:at_most_one_effect"
+      ]
+    },
+    {
+      "claimId": "C02",
+      "statement": "Distinct intent keys with identical payloads are treated as distinct intents.",
+      "requiredScenarioIds": [
+        "F07"
+      ],
+      "assumptions": [
+        "Intent identity is carried by the key, not by payload equality."
+      ],
+      "recommendation": "reconcile_then_decide",
+      "scopeId": "9d88d87de8e9bf6e325de32536157d6d532cab43f46dd254ed10011024054896",
+      "observedStatus": "verified_in_scope",
+      "unknownReasons": [],
+      "evidenceRefs": [
+        "F07",
+        "F07:effect_count_is_two",
+        "F07:distinct_intent_effects"
+      ],
+      "counterexampleRefs": []
+    },
+    {
+      "claimId": "C03",
+      "statement": "Post-commit response loss can be reconciled by a correlated authoritative positive read.",
+      "requiredScenarioIds": [
+        "F03",
+        "F04"
+      ],
+      "assumptions": [
+        "The public read identifies the operation, target and canonical intent data.",
+        "The read path is available to the recovery policy."
+      ],
+      "recommendation": "reconcile_then_decide",
+      "scopeId": "9d88d87de8e9bf6e325de32536157d6d532cab43f46dd254ed10011024054896",
+      "observedStatus": "verified_in_scope",
+      "unknownReasons": [],
+      "evidenceRefs": [
+        "F03",
+        "F03:effect_count_is_one",
+        "F03:effect_correct",
+        "F03:read_positive_correlated",
+        "F04",
+        "F04:early_read_absent",
+        "F04:late_read_positive",
+        "F04:effect_count_is_one"
+      ],
+      "counterexampleRefs": []
+    },
+    {
+      "claimId": "C04",
+      "statement": "A negative read after documented read lag and a bounded in-flight horizon supports retry after verified absence.",
+      "requiredScenarioIds": [
+        "F04",
+        "F08"
+      ],
+      "assumptions": [
+        "The in-flight bound and read freshness are explicitly declared and tested.",
+        "Absence is observed independently at quiescence."
+      ],
+      "recommendation": "retry_same_key_permitted",
+      "scopeId": "9d88d87de8e9bf6e325de32536157d6d532cab43f46dd254ed10011024054896",
+      "observedStatus": "verified_in_scope",
+      "unknownReasons": [],
+      "evidenceRefs": [
+        "F04",
+        "F04:early_read_absent",
+        "F04:late_read_positive",
+        "F04:effect_count_is_one",
+        "F08",
+        "F08:no_effect_after_horizon",
+        "F08:early_read_absent",
+        "F08:late_read_absent"
+      ],
+      "counterexampleRefs": []
+    },
+    {
+      "claimId": "C05",
+      "statement": "Same key with a different payload is rejected as a conflict without a second effect.",
+      "requiredScenarioIds": [
+        "F06"
+      ],
+      "assumptions": [
+        "The key is stable across the conflict attempt."
+      ],
+      "recommendation": "stop_unknown",
+      "scopeId": "9d88d87de8e9bf6e325de32536157d6d532cab43f46dd254ed10011024054896",
+      "observedStatus": "failed",
+      "unknownReasons": [],
+      "evidenceRefs": [
+        "F06",
+        "F06:effect_count_is_one",
+        "F06:conflict_status_409"
+      ],
+      "counterexampleRefs": [
+        "F06:effect_count_is_one",
+        "F06:conflict_status_409"
+      ]
+    },
+    {
+      "claimId": "C06",
+      "statement": "The declared effect is at most one and correct for a normal call.",
+      "requiredScenarioIds": [
+        "F01"
+      ],
+      "assumptions": [
+        "The request payload is valid and within the tested input class."
+      ],
+      "recommendation": "reconcile_then_decide",
+      "scopeId": "9d88d87de8e9bf6e325de32536157d6d532cab43f46dd254ed10011024054896",
+      "observedStatus": "verified_in_scope",
+      "unknownReasons": [],
+      "evidenceRefs": [
+        "F01",
+        "F01:effect_count_is_one",
+        "F01:effect_correct"
+      ],
+      "counterexampleRefs": []
+    },
+    {
+      "claimId": "C08",
+      "statement": "Observation supports repeatability within the exact fault profile.",
+      "requiredScenarioIds": [
+        "F01",
+        "F01R"
+      ],
+      "assumptions": [
+        "The same config and seed produce the same normalized logical digest."
+      ],
+      "recommendation": "reconcile_then_decide",
+      "scopeId": "9d88d87de8e9bf6e325de32536157d6d532cab43f46dd254ed10011024054896",
+      "observedStatus": "verified_in_scope",
+      "unknownReasons": [],
+      "evidenceRefs": [
+        "F01",
+        "F01:effect_count_is_one",
+        "F01:effect_correct",
+        "F01R",
+        "F01R:effect_count_is_one",
+        "F01R:effect_correct",
+        "F01R:repeatability_digest_equal"
+      ],
+      "counterexampleRefs": []
+    }
+  ],
+  "evidenceDigest": "9500353c2a0285abb8113ab3bf88784f0766d4778a02813fe0e3dc00638b2679",
+  "createdAt": "2026-12-05T11:58:45.831Z",
+  "validUntil": "2026-12-06T11:58:45.831Z",
+  "sourceRunId": "run_refund_unsafe-v1_7_mxad01fr",
+  "provenance": "synthetic",
+  "limitations": [
+    "Synthetic controlled fixtures only; not evidence about arbitrary production APIs.",
+    "A contract is a finite empirical statement, not a guarantee, certification or exactly-once proof.",
+    "Logical ticks model the tested fault profile; wall-clock network behavior is not claimed.",
+    "Evidence hashes detect mismatch, not source identity or authenticity."
+  ]
+}
