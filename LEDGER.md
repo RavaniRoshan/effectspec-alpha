@@ -136,7 +136,7 @@ The page is static sample evidence and never runs tools.
 
 ## Alpha repository marker
 
-2026-12-05T14:50Z: renamed the public repository from `effectspec` to `effectspec-alpha` and marked
+2026-12-05T14:58Z: renamed the public repository from `effectspec` to `effectspec-alpha` and marked
 it as a pre-event rehearsal / test subject. The README, `PRE_EVENT_NOTICE.md`, submission docs,
 dashboard and repository description state that it is **not** the official hackathon submission. The
 event repository will be created fresh during the authorized Dec 14 window. Live gallery:
@@ -152,6 +152,7 @@ https://ravaniroshan.github.io/effectspec-alpha/.
 - Push and clean-clone records: `cbadc2c`
 - GitHub Pages workflow: `d80509f`
 - Live gallery links and deployment record: `ebcc95f`
+- Alpha marker and final alpha bundle: `c3e1781`, `98deb7d`
 - Public repository: https://github.com/RavaniRoshan/effectspec-alpha
 - Narrated video upload, HackerSquad submission, receipt and eligibility confirmation are human steps.
 
