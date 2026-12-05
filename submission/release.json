@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-05T14:58:03.054Z",
-  "releaseSha": "c93d4ee5ebac1855ab33e82e56b0344f662dbf88",
+  "generatedAt": "2026-12-05T14:58:19.167Z",
+  "releaseSha": "c3e178130de40e312df2c1b1f5727ca3ab777e27",
   "node": "v24.21.0",
   "benchmark": {
     "n": 120,
