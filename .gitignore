@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.effectspec/
+evidence/*.log
+playwright-report/
+test-results/
+coverage/
+*.local
+.DS_Store
+submission/recording/*.mp4
+submission/recording/*.webm
+evidence/logs/

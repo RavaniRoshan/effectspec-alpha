@@ -1,0 +1,19 @@
+{
+  "name": "@effectspec/cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "effectspec": "./src/main.ts"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@effectspec/bench": "0.1.0",
+    "@effectspec/domain": "0.1.0",
+    "@effectspec/fixtures": "0.1.0",
+    "@effectspec/runner": "0.1.0",
+    "zod": "3.25.76"
+  }
+}
