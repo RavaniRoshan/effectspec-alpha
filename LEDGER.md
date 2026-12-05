@@ -59,6 +59,39 @@ event build window beginning December 14. No organizer approval is claimed. See 
 | `npm run test:e2e` | 0 | 7 Playwright tests, `evidence/logs/e2e.log` |
 | `npm run verify:release` | 0 | `evidence/verify-release.log` |
 
+## Clean-checkout verification
+
+2026-12-05T12:11Z, commit `36aec722bea4d66f94dd3153f612aefa349d1013`:
+
+```bash
+git clone <repo> /tmp/effectspec-clean && cd /tmp/effectspec-clean
+npm ci
+npm run verify:release
+```
+
+Result: `npm ci` exit 0, `verify:release` exit 0 (lint, typecheck, unit, integration, demo, bench,
+gallery, build, e2e all pass). Clean clones write fresh artifacts; the committed static gallery data
+is the same sampled evidence that the build regenerates.
+
+## Ten consecutive demo rehearsals
+
+2026-12-05T12:10Z, same clean clone: `npm run demo` run 10 times, **10/10 exit 0**. No failures
+recorded.
+
+## Release commits
+
+- Code and evidence release: `e2fa640b12b64621d08a4e917c913e0cb649e067`
+- Submission bundle and ledger: `36aec722bea4d66f94dd3156f612aefa349d1013` (note: `submission/release.json`
+  records the code release SHA above)
+- Push, public repository, video upload and submission are human steps.
+
+## Files outside this repository
+
+- Appended dated verification evidence to `/home/shiva/projects/nexus-hackthion/EVENT_VERIFICATION.md`.
+- Unpacked the owner's provided `EffectSpec_Phase1_Hackathon.zip` into
+  `/home/shiva/projects/nexus-hackthion/01_HACKATHON/` to read the specifications. No existing file
+  outside this repository was modified.
+
 ## Residual risks
 
 - Pre-event implementation may conflict with the event's new-project rule; the submitter must confirm
