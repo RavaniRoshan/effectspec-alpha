@@ -1,12 +1,12 @@
-# EffectSpec run run_refund_unsafe-v1_7_mxad01fr
+# EffectSpec run run_refund_regressed-v3_7_mxag5lpq
 
 Status: **completed**
 
 - Fixture operation: `issue_refund`
-- Service version: `unsafe-v1`
+- Service version: `regressed-v3`
 - Protocol: `http`
 - Scenario suite: `core`
-- Contract: `12c44ed22d5d8520423a604af245030447f34e326b22ba981e0cb44eaf915159`
+- Contract: `c8830cae923cef9619f257e2d895177cb28d1fa55cc365489326b1242de46357`
 
 ## Claim verdicts
 

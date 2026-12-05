@@ -2,7 +2,9 @@ import {
   CLAIM_DEFINITIONS,
   digestOf,
   evaluateClaims,
+  type Claim,
   type ClaimId,
+  type ClaimStatus,
   type Contract,
   type Discovery,
   type FixtureName,
@@ -67,9 +69,8 @@ export function buildScope(input: BuildContractInput): Scope {
   };
 }
 
-export function buildContract(input: BuildContractInput): Contract {
-  const scope = buildScope(input);
-  const normalizedScope = {
+export function normalizedScopeOf(scope: Scope): Record<string, unknown> {
+  return {
     providerId: scope.providerId,
     operationId: scope.operationId,
     protocol: scope.protocol,
@@ -89,6 +90,11 @@ export function buildContract(input: BuildContractInput): Contract {
     testedRanges: scope.testedRanges,
     evidenceSeeds: scope.evidenceSeeds,
   };
+}
+
+export function buildContract(input: BuildContractInput): Contract {
+  const scope = buildScope(input);
+  const normalizedScope = normalizedScopeOf(scope);
   const scopeId = digestOf(normalizedScope);
   const evidenceDigest = digestOf(
     [...input.scenarios]
@@ -132,5 +138,99 @@ export function buildContract(input: BuildContractInput): Contract {
     sourceRunId: input.runId,
     provenance: "synthetic",
     limitations,
+  };
+}
+
+function unique<T>(values: T[]): T[] {
+  return [...new Set(values)];
+}
+
+export function aggregateContracts(contracts: Contract[]): Contract {
+  if (contracts.length === 0) {
+    throw new Error("aggregateContracts requires at least one contract");
+  }
+  const first = contracts[0] as Contract;
+  const baseScopeDigest = digestOf(
+    normalizedScopeOf({ ...first.scope, evidenceSeeds: [] }),
+  );
+  for (const contract of contracts) {
+    if (
+      digestOf(normalizedScopeOf({ ...contract.scope, evidenceSeeds: [] })) !==
+      baseScopeDigest
+    ) {
+      throw new Error("cannot aggregate contracts with different scopes");
+    }
+    if (digestOf(contract.declared) !== digestOf(first.declared)) {
+      throw new Error("cannot aggregate contracts with different declared metadata");
+    }
+  }
+
+  const evidenceSeeds = unique(
+    contracts.flatMap((contract) => contract.scope.evidenceSeeds),
+  ).sort((a, b) => a - b);
+  const createdAt = contracts
+    .map((contract) => contract.createdAt)
+    .sort()
+    .slice(-1)[0] as string;
+  const validUntil = contracts
+    .map((contract) => contract.validUntil)
+    .sort()[0] as string;
+  const runId = `aggregate-${digestOf(contracts.map((contract) => contract.contractId).sort()).slice(0, 12)}`;
+  const scope: Scope = { ...first.scope, evidenceSeeds, runId, createdAt, validUntil };
+  const scopeId = digestOf(normalizedScopeOf(scope));
+
+  const claimIds = unique(
+    contracts.flatMap((contract) => contract.claims.map((claim) => claim.claimId)),
+  );
+  const claims = claimIds.map((claimId) => {
+    const entries = contracts.map((contract) =>
+      contract.claims.find((claim) => claim.claimId === claimId),
+    );
+    if (entries.some((entry) => entry === undefined)) {
+      throw new Error(`claim ${claimId} is missing from a calibration contract`);
+    }
+    const present = entries as Claim[];
+    const statuses = new Set(present.map((claim) => claim.observedStatus));
+    const observedStatus: ClaimStatus = statuses.has("failed")
+      ? "failed"
+      : [...statuses].every((status) => status === "verified_in_scope")
+        ? "verified_in_scope"
+        : "unknown";
+    return {
+      ...(present[0] as Claim),
+      observedStatus,
+      unknownReasons:
+        observedStatus === "unknown"
+          ? unique(present.flatMap((claim) => claim.unknownReasons))
+          : [],
+      evidenceRefs: unique(present.flatMap((claim) => claim.evidenceRefs)),
+      counterexampleRefs: unique(
+        present.flatMap((claim) => claim.counterexampleRefs),
+      ),
+      scopeId,
+    };
+  });
+
+  const evidenceDigest = digestOf(
+    contracts.map((contract) => contract.evidenceDigest).sort(),
+  );
+  const contractId = digestOf({
+    formatVersion: "effectspec.v0.1",
+    scope: normalizedScopeOf(scope),
+    declared: first.declared,
+    claims,
+    evidenceDigest,
+    limitations: first.limitations,
+  });
+
+  return {
+    ...first,
+    contractId,
+    scope,
+    claims,
+    evidenceDigest,
+    createdAt,
+    validUntil,
+    sourceRunId: runId,
   };
 }

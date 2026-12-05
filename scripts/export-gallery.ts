@@ -19,11 +19,17 @@ async function main(): Promise<void> {
   } catch {
     demoSummary = undefined;
   }
+  const summaryRunIds = new Set(
+    ((demoSummary as { runs?: Array<{ runId: string }> } | undefined)?.runs ?? []).map(
+      (run) => run.runId,
+    ),
+  );
 
   try {
     const entries = await fs.readdir(demoDir, { withFileTypes: true });
     for (const entry of entries) {
       if (!entry.isDirectory() || !entry.name.startsWith("run_")) continue;
+      if (summaryRunIds.size > 0 && !summaryRunIds.has(entry.name)) continue;
       const dir = path.join(demoDir, entry.name);
       try {
         const report = ReportSchema.parse(await readJson(path.join(dir, "report.json")));

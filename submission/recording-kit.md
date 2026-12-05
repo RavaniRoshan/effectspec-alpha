@@ -1,27 +1,32 @@
 # Recording kit
 
 The repository includes a real terminal cast of the demo at
-`submission/recording/demo.cast` and a text transcript at
-`submission/recording/demo-transcript.txt`. `agg` is not installed on this machine, so the MP4/GIF
-render and voice-over remain a human step. Nothing is uploaded automatically.
+`submission/recording/demo.cast`, a plain transcript at
+`submission/recording/demo-transcript.txt`, and a short silent MP4 clip at
+`submission/recording/demo.mp4` rendered from the cast with `agg` 1.9.0 and `ffmpeg`. The clip shows
+the actual local run (about six frames, one second); it is **B-roll, not the required narrated
+submission video**. The problem/approach/Nexus narrative, captions and voice-over remain a human step.
+Nothing is uploaded automatically.
 
 ## Option 1 — Render the provided cast
 
 ```bash
-# Requires agg (https://github.com/asciinema/agg), a human-installed tool
-agg submission/recording/demo.cast submission/recording/demo.mp4
+# Requires agg (https://github.com/asciinema/agg)
+agg --font-size 18 submission/recording/demo.cast /tmp/demo.gif
+ffmpeg -y -i /tmp/demo.gif -movflags +faststart -pix_fmt yuv420p \
+  -vf "scale=trunc(iw/2)*2:trunc(ih/2)*2" submission/recording/demo.mp4
 
 # Or play it and screen-record with OBS/ffmpeg
 asciinema play submission/recording/demo.cast
 ```
 
-If `agg` is unavailable, record the same commands live; the cast is the rehearsal reference, not a
-substitute for the required real run.
+A one-second cast is too short for the submission video. Record a longer live walkthrough and use
+this clip only as evidence of the real run.
 
 ## Option 2 — Record live
 
 ```bash
-asciinema rec --overwrite submission/recording/demo.cast -c "npm run demo -- --seed 7"
+asciinema rec --overwrite --idle-time-limit 2 -c "npm run demo" submission/recording/demo.cast
 ```
 
 For a full walkthrough:

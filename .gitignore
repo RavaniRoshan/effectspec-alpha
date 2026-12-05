@@ -9,4 +9,5 @@ coverage/
 .DS_Store
 submission/recording/*.mp4
 submission/recording/*.webm
+!submission/recording/demo.mp4
 evidence/logs/

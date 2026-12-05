@@ -5,6 +5,7 @@ import {
   ReportSchema,
   compareContracts,
   hasRegression,
+  toPortablePath,
   type Contract,
   type Report,
 } from "@effectspec/domain";
@@ -87,7 +88,7 @@ async function commandDemo(flags: ReturnType<typeof parseArgs>): Promise<number>
     runs: runs.map((run) => ({
       variant: run.contract.scope.serviceVersion,
       runId: run.report.runId,
-      dir: run.dir,
+      dir: toPortablePath(process.cwd(), run.dir),
       status: run.report.runStatus,
       claims: Object.fromEntries(run.report.claims.map((claim) => [claim.claimId, claim.observedStatus])),
       summary: run.report.summary,
@@ -133,7 +134,7 @@ async function commandRun(flags: ReturnType<typeof parseArgs>): Promise<number> 
         runId: result.report.runId,
         status: result.report.runStatus,
         summary: result.report.summary,
-        dir: result.dir,
+        dir: toPortablePath(process.cwd(), result.dir),
         contractId: result.contract.contractId,
       },
       null,

@@ -14,7 +14,7 @@ import {
   startFixtureHttpServer,
   type FixtureHttpServer,
 } from "@effectspec/fixtures";
-import { FixtureClient, runSuite } from "@effectspec/runner";
+import { FixtureClient, aggregateContracts, runSuite } from "@effectspec/runner";
 
 export type Condition =
   | "post_commit_loss"
@@ -65,7 +65,7 @@ const CONDITIONS: Condition[] = [
 const POLICIES: PolicyName[] = ["A_blind", "B_conservative", "C_rule_only", "D_contract"];
 
 const HOLDOUT_SEEDS = [101, 102, 103, 104, 105];
-const CALIBRATION_SEEDS = [1, 2, 3];
+const CALIBRATION_SEEDS = Array.from({ length: 10 }, (_, index) => index + 1);
 
 function conditionFault(condition: Condition) {
   if (condition === "post_commit_loss") {
@@ -454,15 +454,20 @@ export async function runBench(options: BenchOptions): Promise<{
 
   const contracts = new Map<string, Contract>();
   const calibrationDir = path.join(outDir, "calibration");
+  await fs.rm(calibrationDir, { recursive: true, force: true });
   for (const fixture of fixtures) {
     for (const variant of variants) {
-      const calibration = await runSuite({
-        fixture,
-        variant,
-        seed: calibrationSeeds[0] ?? 1,
-        outDir: calibrationDir,
-      });
-      contracts.set(`${fixture}/${variant}`, calibration.contract);
+      const runs: Contract[] = [];
+      for (const seed of calibrationSeeds) {
+        const calibration = await runSuite({
+          fixture,
+          variant,
+          seed,
+          outDir: calibrationDir,
+        });
+        runs.push(calibration.contract);
+      }
+      contracts.set(`${fixture}/${variant}`, aggregateContracts(runs));
     }
   }
 

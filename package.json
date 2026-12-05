@@ -24,6 +24,7 @@
     "dashboard": "npm run dev --workspace @effectspec/dashboard",
     "serve": "tsx packages/cli/src/main.ts serve",
     "verify:release": "tsx scripts/verify-release.ts",
+    "verify:submission": "tsx scripts/verify-submission.ts",
     "submission:bundle": "tsx scripts/submission-bundle.ts"
   },
   "dependencies": {

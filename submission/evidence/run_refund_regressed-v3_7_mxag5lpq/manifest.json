@@ -1,6 +1,6 @@
 {
   "schemaVersion": "effectspec.manifest.v0.1",
-  "runId": "run_refund_unsafe-v1_7_mxad01fr",
+  "runId": "run_refund_regressed-v3_7_mxag5lpq",
   "files": [
     {
       "relativePath": "events.jsonl",
@@ -14,18 +14,18 @@
     },
     {
       "relativePath": "report.json",
-      "sha256": "989f4c4ba1a81b80538826dbad1de405d2654b5bb371b08713489aa2ac3aba4f",
-      "bytes": 20748
+      "sha256": "1e42b8984e28fecfd733ec94329a35ac62adb99ed2845cd4f3f2f3701b9a6778",
+      "bytes": 20760
     },
     {
       "relativePath": "contract.json",
-      "sha256": "fd1d63a57349e43d47869af37736b41f2e586e044f9d90a56336150d35d92217",
-      "bytes": 7722
+      "sha256": "746eb40e26a3e7973ffe359391e2dea0ba4612a01cf6cc13e32c262c024d47ad",
+      "bytes": 7685
     },
     {
       "relativePath": "report.md",
-      "sha256": "a8180455b56b7510a9583efa5207eda0abc07541b5eea650d2a1c9a8436c070b",
-      "bytes": 1542
+      "sha256": "a7ece78ce0d8e150f77ad97e942355c889a3ed3b47d50872bba2d09c714c183f",
+      "bytes": 1548
     },
     {
       "relativePath": "summary.json",
@@ -34,14 +34,14 @@
     },
     {
       "relativePath": "reproduction.json",
-      "sha256": "acbf893c258786006836030ea1f47079bc172423a2dbd7b33d7842298fead0c2",
-      "bytes": 135
+      "sha256": "ff98a5bc1add070c16480a08406b8478447aba423243447d723e51ecf709b173",
+      "bytes": 138
     }
   ],
-  "logicalDigest": "66f37dc3ae2f799e94a72bad3940f3987c8086f381f858e606f296f3e354ca12",
+  "logicalDigest": "9ce6b75265b4442349c3ae2ef2796ac1826e9afc4c68d33d8622b144a6b204c2",
   "toolVersions": {
     "node": "v24.21.0",
     "effectspec": "0.1.0"
   },
-  "finalizedAt": "2026-12-05T11:58:45.965Z"
+  "finalizedAt": "2026-12-05T13:27:04.373Z"
 }

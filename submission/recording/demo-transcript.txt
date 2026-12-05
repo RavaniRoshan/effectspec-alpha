@@ -1,6 +1,6 @@
 
 > effectspec@0.1.0 demo
-> tsx packages/cli/src/main.ts demo --out .effectspec/demo --seed 7 --seed 7
+> tsx packages/cli/src/main.ts demo --out .effectspec/demo --seed 7
 
 running refund/unsafe-v1 seed=7
 running refund/safe-v2 seed=7
@@ -10,8 +10,8 @@ running refund/regressed-v3 seed=7
   "runs": [
     {
       "variant": "unsafe-v1",
-      "runId": "run_refund_unsafe-v1_7_mxacpn2r",
-      "dir": "/home/shiva/projects/effectspec/.effectspec/demo/run_refund_unsafe-v1_7_mxacpn2r",
+      "runId": "run_refund_unsafe-v1_7_mxag5lfd",
+      "dir": ".effectspec/demo/run_refund_unsafe-v1_7_mxag5lfd",
       "status": "completed",
       "claims": {
         "C01": "failed",
@@ -31,8 +31,8 @@ running refund/regressed-v3 seed=7
     },
     {
       "variant": "safe-v2",
-      "runId": "run_refund_safe-v2_7_mxacpn6t",
-      "dir": "/home/shiva/projects/effectspec/.effectspec/demo/run_refund_safe-v2_7_mxacpn6t",
+      "runId": "run_refund_safe-v2_7_mxag5lld",
+      "dir": ".effectspec/demo/run_refund_safe-v2_7_mxag5lld",
       "status": "completed",
       "claims": {
         "C01": "verified_in_scope",
@@ -52,8 +52,8 @@ running refund/regressed-v3 seed=7
     },
     {
       "variant": "regressed-v3",
-      "runId": "run_refund_regressed-v3_7_mxacpn9n",
-      "dir": "/home/shiva/projects/effectspec/.effectspec/demo/run_refund_regressed-v3_7_mxacpn9n",
+      "runId": "run_refund_regressed-v3_7_mxag5lpq",
+      "dir": ".effectspec/demo/run_refund_regressed-v3_7_mxag5lpq",
       "status": "completed",
       "claims": {
         "C01": "failed",

@@ -1,7 +1,7 @@
 import { spawnSync } from "node:child_process";
 import { promises as fs } from "node:fs";
 import path from "node:path";
-import { ReportSchema } from "@effectspec/domain";
+import { ReportSchema, findHostPaths } from "@effectspec/domain";
 import { verifyManifest } from "@effectspec/runner";
 import type { BenchSummary } from "@effectspec/bench";
 
@@ -89,6 +89,23 @@ async function secretScan(): Promise<string[]> {
   return hits;
 }
 
+async function hostPathScan(): Promise<string[]> {
+  const files: string[] = [];
+  await collectFiles(path.join(repoRoot, "submission"), files);
+  await collectFiles(path.join(repoRoot, "apps/dashboard/public/data"), files);
+  const hits: string[] = [];
+  for (const file of files) {
+    const stat = await fs.stat(file);
+    if (stat.size > 2_000_000) continue;
+    const content = await fs.readFile(file);
+    if (content.includes(0)) continue;
+    if (findHostPaths(content.toString("utf8")).length > 0) {
+      hits.push(path.relative(repoRoot, file));
+    }
+  }
+  return hits;
+}
+
 async function main(): Promise<void> {
   await fs.mkdir(logDir, { recursive: true });
   const failures: string[] = [];
@@ -171,6 +188,11 @@ async function main(): Promise<void> {
 
   const secrets = await secretScan();
   if (secrets.length > 0) failures.push(`possible secret material in: ${secrets.join(", ")}`);
+
+  const hostPaths = await hostPathScan();
+  if (hostPaths.length > 0) {
+    failures.push(`absolute host paths in published artifacts: ${hostPaths.join(", ")}`);
+  }
 
   const report = [
     "# Release verification",

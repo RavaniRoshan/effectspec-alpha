@@ -30,7 +30,14 @@ Synthetic controlled evaluation. n=120 paired episodes per policy.
   "calibrationSeeds": [
     1,
     2,
-    3
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
   ],
   "conditions": [
     "post_commit_loss",
@@ -59,7 +66,7 @@ Synthetic controlled evaluation. n=120 paired episodes per policy.
     "ticks": 30
   },
   "holdoutRule": "seeds 101-105 frozen before implementation; no tuning on held-out outcomes",
-  "commit": "unknown",
+  "commit": "e70dccebc96d552e8fe795985ba4c533d576b017",
   "environment": {
     "node": "v24.21.0",
     "platform": "linux",
@@ -67,7 +74,7 @@ Synthetic controlled evaluation. n=120 paired episodes per policy.
     "cpuCount": 16,
     "totalMemoryBytes": 8019382272
   },
-  "wallMs": 2345
+  "wallMs": 3591
 }
 ```
 

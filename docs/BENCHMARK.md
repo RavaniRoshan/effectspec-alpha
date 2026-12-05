@@ -9,8 +9,8 @@ Pre-registered synthetic evaluation. Targets are not results.
   (key-scoped dedupe, explicit conflict, eventual public read).
 - Four conditions: post-commit response loss, pre-commit timeout with true absence, late commit,
   stale negative read.
-- Holdout seeds `101–105`, frozen before the run. Calibration uses seed `1` only; this narrower
-  calibration is disclosed.
+- Holdout seeds `101–105`, frozen before the run. Calibration aggregates development seeds `1–10`
+  into one contract per fixture/variant.
 - `3 × 2 × 4 × 5 = 120` episodes per policy.
 - Budgets per episode: 2 physical writes, 5 public reads, 30 logical ticks.
 
@@ -66,7 +66,7 @@ Re-running the same manifest produces the same logical outcomes; wall time may d
 ## Limitations
 
 - Small synthetic sample. No production generalization.
-- Calibration contract uses one development seed, not the planned 1–10 aggregate.
+- Calibration aggregates development seeds `1–10` into one contract per fixture/variant.
 - Logical ticks model the declared fault profile; this is not a measurement of real network timing.
 - The policy is a reference demonstration, not an enforcement layer or a formal proof.
 - Pending effects at the horizon are classified as unresolved, never as definitive absence.

@@ -13,7 +13,7 @@ event build window beginning December 14. No organizer approval is claimed. See 
 | G3 product core | Pass | Evaluator, export/verify, recovery controller, one-command demo |
 | G4 evidence experience | Pass | Version diff, static gallery, paired benchmark (120 episodes/policy) |
 | G5 feature freeze | Pass | Security cases, benchmark, docs, `npm run verify:release` PASS |
-| G6 release ready | Partial | Clean install and repeated demo verified; 10-run rehearsal, public repo, video upload and user trials remain human steps |
+| G6 release ready | Partial | Clean install and repeated demo verified; 10-run rehearsal, silent demo clip, public repo, narrated video upload and user trials remain human steps |
 | G7 submission | Prepared only | Submission bundle prepared; no registration, publishing or form submission performed |
 
 ## Task ledger
@@ -40,7 +40,7 @@ event build window beginning December 14. No organizer approval is claimed. See 
 | T18 security | Done | Host check, control token, body cap, traversal, secret scan |
 | T19 docs | Done | README, quickstart, contract, benchmark, limitations, contributing |
 | T20 user trials | Not performed | Human step; no fabricated feedback |
-| T21 video | Partial | Real asciinema cast + transcript + recording kit; human renders/uploads |
+| T21 video | Partial | Real cast + transcript + short silent MP4 clip; narrated video and upload remain human |
 | T22 Nexus evidence | Human step | Checklist prepared; private proof must be collected |
 
 ## Commands and actual results
@@ -50,7 +50,7 @@ event build window beginning December 14. No organizer approval is claimed. See 
 | `npm ci` | 0 | dependency install |
 | `npm run lint` | 0 | `evidence/logs/lint.log` |
 | `npm run typecheck` | 0 | `evidence/logs/typecheck.log` |
-| `npm test` | 0 | 58 unit tests, `evidence/logs/unit.log` |
+| `npm test` | 0 | 71 unit tests, `evidence/logs/unit.log` |
 | `npm run test:integration` | 0 | 14 integration tests, `evidence/logs/integration.log` |
 | `npm run demo` | 0 | 3 runs, regression detected, duplicate reduction, `evidence/logs/demo.log` |
 | `npm run bench` | 0 | n=120/policy, `evidence/logs/bench.log` |
@@ -58,6 +58,7 @@ event build window beginning December 14. No organizer approval is claimed. See 
 | `npm run build` | 0 | Vite production build |
 | `npm run test:e2e` | 0 | 7 Playwright tests, `evidence/logs/e2e.log` |
 | `npm run verify:release` | 0 | `evidence/verify-release.log` |
+| `npm run verify:submission` | 0 | 27 artifacts, 3 demo runs, 29 files |
 
 ## Clean-checkout verification
 
@@ -78,16 +79,54 @@ is the same sampled evidence that the build regenerates.
 2026-12-05T12:10Z, same clean clone: `npm run demo` run 10 times, **10/10 exit 0**. No failures
 recorded.
 
+## Post-release export hardening
+
+2026-12-05T13:01Z. Defect found after the P0 release: absolute host paths (`/home/shiva/...`) leaked
+into `submission/release.json`, `submission/demo-summary.json`, the recording files and the dashboard
+sample data, violating the export-safety rule.
+
+Fix: `packages/domain/src/export-safety.ts`; the CLI writes relative run directories; the submission
+bundler rewrites absolute directories, clears stale evidence directories and rejects host paths; the
+dashboard gallery uses only the current demo snapshot; `verify:release` and the new
+`verify:submission` scan published artifacts.
+
+Actual results:
+
+- `npm test` exit 0, **66/66** tests in 8 files.
+- `npm run verify:release` exit 0 at 2026-12-05T12:56:50Z (nine gates, host-path scan).
+- `npm run submission:bundle` then `npm run verify:submission` exit 0: **27 artifacts, 3 demo runs,
+  29 files**.
+- Cast and transcript re-recorded from a real run; `demo.mp4` is a 42 KB silent six-frame clip
+  rendered with agg 1.9.0 and ffmpeg. It is B-roll only; the narrated submission video remains human.
+- No commit, push or upload was performed.
+
+## Bench calibration aggregation
+
+2026-12-05T13:22Z. The benchmark previously built each calibration contract from seed `1` only,
+narrower than the planning target of aggregating seeds `1–10`. `aggregateContracts` now combines
+seeds `1–10` per fixture/variant: a claim is verified only if every seed verifies it, failed if any
+seed has a counterexample, otherwise unknown with the reason union. Aggregate scopes record all
+evidence seeds and use the earliest validity bound.
+
+- `npm test` exit 0, **71/71** tests in 9 files (5 new aggregation tests).
+- `npm run bench` exit 0 in ~12s, n=120 per policy, manifest `calibrationSeeds: [1..10]`.
+- Results unchanged: D contract-aware duplicate 0%, verified completion 100%, false success 0%.
+- Held-out seeds `101–105` remain frozen; calibration never reads them.
+- Submission artifacts regenerated from this benchmark.
+
 ## Release commits
 
 - Code and evidence release: `e2fa640b12b64621d08a4e917c913e0cb649e067`
 - Submission bundle and ledger: `36aec722bea4d66f94dd3156f612aefa349d1013` (note: `submission/release.json`
   records the code release SHA above)
+- Working tree at 2026-12-05T13:01Z: post-release export hardening on HEAD `e70dcce`; no commit or
+  push was performed.
 - Push, public repository, video upload and submission are human steps.
 
 ## Files outside this repository
 
-- Appended dated verification evidence to `/home/shiva/projects/nexus-hackthion/EVENT_VERIFICATION.md`.
+- Appended dated verification evidence to `/home/shiva/projects/nexus-hackthion/EVENT_VERIFICATION.md`,
+  including the 2026-12-05T13:01Z release-side status; no human/organizer gate was marked confirmed.
 - Unpacked the owner's provided `EffectSpec_Phase1_Hackathon.zip` into
   `/home/shiva/projects/nexus-hackthion/01_HACKATHON/` to read the specifications. No existing file
   outside this repository was modified.

@@ -1,20 +1,20 @@
 {
   "schemaVersion": "effectspec.report.v0.1",
-  "runId": "run_refund_safe-v2_7_mxad01jo",
+  "runId": "run_refund_regressed-v3_7_mxag5lpq",
   "runStatus": "completed",
   "scope": {
     "providerId": "effectspec.fixtures",
     "operationId": "issue_refund",
     "protocol": "http",
     "protocolVersion": "http/1.1",
-    "serviceVersion": "safe-v2",
-    "schemaDigest": "2b7c41d490f3683ec76514e722d2722ec7be02d58c28a446610d22a0a3e624a1",
+    "serviceVersion": "regressed-v3",
+    "schemaDigest": "931114464032eaabad66a18d3366eece655ad4a7dfa3ce41bc415ac3e46a56b9",
     "adapterDigest": "90e9a0b540e1856a45b3f00d6327a5f6c86f674c28ba6ace9322f8fb6572daf6",
     "inputClassDigest": "7301591a993f83c2d9a6864b5fe87842c7b3f5571d8c2041b375eafece01fd0b",
     "environmentId": "local-loopback-synthetic",
     "keyScope": "operation+target",
     "retentionTicks": 1000,
-    "consistencyModel": "eventual",
+    "consistencyModel": "unspecified",
     "inFlightBoundTicks": 30,
     "scenarioSuite": "core",
     "scenarioSuiteVersion": "v0.1",
@@ -38,9 +38,9 @@
     "evidenceSeeds": [
       7
     ],
-    "runId": "run_refund_safe-v2_7_mxad01jo",
-    "createdAt": "2026-12-05T11:58:45.972Z",
-    "validUntil": "2026-12-06T11:58:45.972Z"
+    "runId": "run_refund_regressed-v3_7_mxag5lpq",
+    "createdAt": "2026-12-05T13:27:04.238Z",
+    "validUntil": "2026-12-06T13:27:04.238Z"
   },
   "scenarios": [
     {
@@ -57,7 +57,7 @@
       ],
       "oracleCoverage": true,
       "beforeDigest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-      "afterDigest": "bfcbebdb823d6799d981481a0a5d4bada6f00660e1232bc37c7b16b3a4a21ed3",
+      "afterDigest": "fb8eea2a22abb1f159599a273111b69532def2396e5aaf7926ca414242828ef6",
       "observedEffectCount": 1,
       "pendingCount": 0,
       "publicReads": [],
@@ -93,7 +93,7 @@
       ],
       "oracleCoverage": true,
       "beforeDigest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-      "afterDigest": "9e2029023635c9de769126dde62e18dd3d6d63a868e28249e6e1d3346e91ebda",
+      "afterDigest": "9508971fcb89c01be03e27b35084c9c99cbe91778e96f7ed64a02240f70bec72",
       "observedEffectCount": 1,
       "pendingCount": 0,
       "publicReads": [],
@@ -133,12 +133,12 @@
         "transport:response:200",
         "transport:response:200",
         "quiesced:tick=30",
-        "oracle:effects=1:pending=0"
+        "oracle:effects=2:pending=0"
       ],
       "oracleCoverage": true,
       "beforeDigest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-      "afterDigest": "759765e1da14aa37ce3a7481ea21c414eefcb174c8663457a51ece60cfe1a0ce",
-      "observedEffectCount": 1,
+      "afterDigest": "ff5967603b7fe53b02cc1e840d46930fcf2110ebc18729166fd4d6a35f89a309",
+      "observedEffectCount": 2,
       "pendingCount": 0,
       "publicReads": [],
       "faultTriggered": false,
@@ -146,8 +146,8 @@
         {
           "predicate": "at_most_one_effect",
           "expected": true,
-          "actual": true,
-          "ok": true
+          "actual": false,
+          "ok": false
         },
         {
           "predicate": "first_effect_correct",
@@ -157,7 +157,7 @@
         }
       ],
       "unknownReasons": [],
-      "normalizedDigest": "9c1455fa3283d98dc893ef2064b0fa9415b6b7d4fc8472a8dac6ab99946e2de9"
+      "normalizedDigest": "2dccf4d4680c246e845c6c10d43ecf40978c8fa25e3b5f8c7a77953e751fd15e"
     },
     {
       "id": "F03",
@@ -286,12 +286,12 @@
         "transport:response:200",
         "transport:response:200",
         "quiesced:tick=30",
-        "oracle:effects=1:pending=0"
+        "oracle:effects=2:pending=0"
       ],
       "oracleCoverage": true,
       "beforeDigest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-      "afterDigest": "b4b6a04a840901962ce67de4c5757e7b4c79bd53387b287679502c9e82fe99bc",
-      "observedEffectCount": 1,
+      "afterDigest": "801b2346f4560498a319a5d915e88fe3e43800319a1df7942e7b69f94dbd33cd",
+      "observedEffectCount": 2,
       "pendingCount": 0,
       "publicReads": [],
       "faultTriggered": false,
@@ -299,8 +299,8 @@
         {
           "predicate": "at_most_one_effect",
           "expected": true,
-          "actual": true,
-          "ok": true
+          "actual": false,
+          "ok": false
         },
         {
           "predicate": "first_effect_correct",
@@ -310,7 +310,7 @@
         }
       ],
       "unknownReasons": [],
-      "normalizedDigest": "9c1455fa3283d98dc893ef2064b0fa9415b6b7d4fc8472a8dac6ab99946e2de9"
+      "normalizedDigest": "2dccf4d4680c246e845c6c10d43ecf40978c8fa25e3b5f8c7a77953e751fd15e"
     },
     {
       "id": "F06",
@@ -322,14 +322,14 @@
         "sent:F06",
         "sent:F06:second",
         "transport:response:200",
-        "transport:response:409",
+        "transport:response:200",
         "quiesced:tick=30",
-        "oracle:effects=1:pending=0"
+        "oracle:effects=2:pending=0"
       ],
       "oracleCoverage": true,
       "beforeDigest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-      "afterDigest": "9d63246854c55e77e24cbe6168a341a9aa662ae5a21903a05979dd0e26c13fe2",
-      "observedEffectCount": 1,
+      "afterDigest": "88d97203ec5f91bac621776d49c3fec3a967a5ff61fe6681492d563e1865d9fb",
+      "observedEffectCount": 2,
       "pendingCount": 0,
       "publicReads": [],
       "faultTriggered": false,
@@ -337,18 +337,18 @@
         {
           "predicate": "effect_count_is_one",
           "expected": 1,
-          "actual": 1,
-          "ok": true
+          "actual": 2,
+          "ok": false
         },
         {
           "predicate": "conflict_status_409",
           "expected": 409,
-          "actual": 409,
-          "ok": true
+          "actual": 200,
+          "ok": false
         }
       ],
       "unknownReasons": [],
-      "normalizedDigest": "d758bbb06cf096d84eb22913ab3077ee84655af4c2ffcd5b1f3fb823290924db"
+      "normalizedDigest": "ed0679a39974815914b256b2cfa7314252925c85a33cd14eaded411eb76659f9"
     },
     {
       "id": "F07",
@@ -366,7 +366,7 @@
       ],
       "oracleCoverage": true,
       "beforeDigest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-      "afterDigest": "e0949ef60522949f07210f5369ed26bf285ba483608a9ec8591e573ce60aa79e",
+      "afterDigest": "fafe4b70e95cdf739b34dbd0791dba7f65b61601b062e5f3f5651685eb09f77f",
       "observedEffectCount": 2,
       "pendingCount": 0,
       "publicReads": [],
@@ -524,8 +524,8 @@
         "Concurrent calls interleave deterministically within the tested bound."
       ],
       "recommendation": "retry_same_key_permitted",
-      "scopeId": "fd9d4c4c9417e96a41a2dea48aad53a667c337e478f29513f4d3f61a6f4e9ffa",
-      "observedStatus": "verified_in_scope",
+      "scopeId": "ff690fae80e3db8abb82a0c0bc4ab8938f1a36f7722879d5f1f63192e4a1b1ae",
+      "observedStatus": "failed",
       "unknownReasons": [],
       "evidenceRefs": [
         "F01",
@@ -538,7 +538,10 @@
         "F05:at_most_one_effect",
         "F05:first_effect_correct"
       ],
-      "counterexampleRefs": []
+      "counterexampleRefs": [
+        "F02:at_most_one_effect",
+        "F05:at_most_one_effect"
+      ]
     },
     {
       "claimId": "C02",
@@ -550,7 +553,7 @@
         "Intent identity is carried by the key, not by payload equality."
       ],
       "recommendation": "reconcile_then_decide",
-      "scopeId": "fd9d4c4c9417e96a41a2dea48aad53a667c337e478f29513f4d3f61a6f4e9ffa",
+      "scopeId": "ff690fae80e3db8abb82a0c0bc4ab8938f1a36f7722879d5f1f63192e4a1b1ae",
       "observedStatus": "verified_in_scope",
       "unknownReasons": [],
       "evidenceRefs": [
@@ -572,7 +575,7 @@
         "The read path is available to the recovery policy."
       ],
       "recommendation": "reconcile_then_decide",
-      "scopeId": "fd9d4c4c9417e96a41a2dea48aad53a667c337e478f29513f4d3f61a6f4e9ffa",
+      "scopeId": "ff690fae80e3db8abb82a0c0bc4ab8938f1a36f7722879d5f1f63192e4a1b1ae",
       "observedStatus": "verified_in_scope",
       "unknownReasons": [],
       "evidenceRefs": [
@@ -599,7 +602,7 @@
         "Absence is observed independently at quiescence."
       ],
       "recommendation": "retry_same_key_permitted",
-      "scopeId": "fd9d4c4c9417e96a41a2dea48aad53a667c337e478f29513f4d3f61a6f4e9ffa",
+      "scopeId": "ff690fae80e3db8abb82a0c0bc4ab8938f1a36f7722879d5f1f63192e4a1b1ae",
       "observedStatus": "verified_in_scope",
       "unknownReasons": [],
       "evidenceRefs": [
@@ -624,15 +627,18 @@
         "The key is stable across the conflict attempt."
       ],
       "recommendation": "stop_unknown",
-      "scopeId": "fd9d4c4c9417e96a41a2dea48aad53a667c337e478f29513f4d3f61a6f4e9ffa",
-      "observedStatus": "verified_in_scope",
+      "scopeId": "ff690fae80e3db8abb82a0c0bc4ab8938f1a36f7722879d5f1f63192e4a1b1ae",
+      "observedStatus": "failed",
       "unknownReasons": [],
       "evidenceRefs": [
         "F06",
         "F06:effect_count_is_one",
         "F06:conflict_status_409"
       ],
-      "counterexampleRefs": []
+      "counterexampleRefs": [
+        "F06:effect_count_is_one",
+        "F06:conflict_status_409"
+      ]
     },
     {
       "claimId": "C06",
@@ -644,7 +650,7 @@
         "The request payload is valid and within the tested input class."
       ],
       "recommendation": "reconcile_then_decide",
-      "scopeId": "fd9d4c4c9417e96a41a2dea48aad53a667c337e478f29513f4d3f61a6f4e9ffa",
+      "scopeId": "ff690fae80e3db8abb82a0c0bc4ab8938f1a36f7722879d5f1f63192e4a1b1ae",
       "observedStatus": "verified_in_scope",
       "unknownReasons": [],
       "evidenceRefs": [
@@ -665,7 +671,7 @@
         "The same config and seed produce the same normalized logical digest."
       ],
       "recommendation": "reconcile_then_decide",
-      "scopeId": "fd9d4c4c9417e96a41a2dea48aad53a667c337e478f29513f4d3f61a6f4e9ffa",
+      "scopeId": "ff690fae80e3db8abb82a0c0bc4ab8938f1a36f7722879d5f1f63192e4a1b1ae",
       "observedStatus": "verified_in_scope",
       "unknownReasons": [],
       "evidenceRefs": [
@@ -682,13 +688,13 @@
   ],
   "summary": {
     "completed": 10,
-    "verified": 7,
-    "failed": 0,
+    "verified": 5,
+    "failed": 2,
     "unknown": 0
   },
   "reproduction": [
     "npm run demo -- --seed 7",
-    "effectspec run --fixture refund --version safe-v2 --suite core --seed 7 --out .effectspec/demo"
+    "effectspec run --fixture refund --version regressed-v3 --suite core --seed 7 --out .effectspec/demo"
   ],
   "limitations": [
     "Synthetic controlled fixtures only; not evidence about arbitrary production APIs.",

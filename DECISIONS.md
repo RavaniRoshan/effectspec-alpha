@@ -59,14 +59,32 @@ license file is present for review.
 
 Proprietary format namespace. It does not modify or imply endorsement of MCP or any protocol.
 
+## ADR-011 — Exports use portable relative paths
+
+Date: 2026-12-05. Demo summaries, gallery data and the submission bundle must never contain absolute
+host paths. `packages/domain/src/export-safety.ts` detects Unix, macOS and Windows home paths; the CLI
+writes run directories relative to the working directory; the submission bundler rewrites absolute
+run directories and rejects any artifact that still contains a host path; `verify:release` scans
+`submission/` and the dashboard sample data. This closes a violation of the export-safety rule found
+in the P0 artifacts.
+
+## ADR-012 — Calibration aggregates multiple seeds
+
+Date: 2026-12-05. Benchmark contracts are now built by aggregating calibration runs for development
+seeds `1–10` into one contract per fixture/variant. A claim is `verified_in_scope` only when every
+seed verifies it, `failed` when any seed has a counterexample, and otherwise `unknown` with the union
+of reasons. The aggregate scope records all seeds and uses the earliest validity bound. Held-out
+seeds `101–105` remain frozen and are never used for calibration. This replaces the earlier
+single-seed calibration rather than hiding it.
+
 ## Deviations and limitations
 
-- Benchmark contracts are generated from calibration seed `1` (the development suite is seeds
-  `1–3`); the contract scope records `evidenceSeeds: [1]`. This is narrower than the planning target
-  of aggregating seeds 1–10. It is disclosed in the benchmark report and does not use holdout data.
+- Calibration aggregates development seeds `1–10`; the benchmark still uses a finite synthetic scope
+  and does not generalize to production APIs.
 - The static gallery is generated from the demo and benchmark on the build machine. It is committed
   as sample evidence; regenerate with `npm run demo && npm run bench && npm run export:gallery`.
-- The demo recording is delivered as an asciinema cast plus a runnable recording kit because `agg`
-  is not installed. This is a human-recording step, not fabricated video.
+- The demo recording includes an asciinema cast, a transcript and a short silent MP4 clip rendered
+  with `agg`/`ffmpeg`. The narrated submission video and upload remain human steps; the clip is not a
+  substitute for the narrated video.
 - No user trials were performed. No adoption or demand claim is made.
 - No public repository, hosting, video upload or submission was performed automatically.

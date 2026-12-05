@@ -130,8 +130,18 @@ npm run verify:release
 ```
 
 `verify:release` reruns every gate, checks manifests, the regression, the recovery trade-off, the
-benchmark denominators and the static gallery, scans for secret-like material, and writes
-`evidence/verify-release.log`.
+benchmark denominators and the static gallery, scans for secret-like material and absolute host paths
+in published artifacts, and writes `evidence/verify-release.log`.
+
+To rebuild and check the handoff bundle:
+
+```bash
+npm run submission:bundle
+npm run verify:submission
+```
+
+`verify:submission` checks required files, artifact hashes and sizes, the release SHA and the absence
+of host paths or secret-like material in `submission/`.
 
 ## License and attribution
 

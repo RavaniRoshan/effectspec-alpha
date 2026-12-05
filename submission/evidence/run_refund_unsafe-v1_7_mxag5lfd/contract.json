@@ -37,9 +37,9 @@
     "evidenceSeeds": [
       7
     ],
-    "runId": "run_refund_unsafe-v1_7_mxad01fr",
-    "createdAt": "2026-12-05T11:58:45.831Z",
-    "validUntil": "2026-12-06T11:58:45.831Z"
+    "runId": "run_refund_unsafe-v1_7_mxag5lfd",
+    "createdAt": "2026-12-05T13:27:03.865Z",
+    "validUntil": "2026-12-06T13:27:03.865Z"
   },
   "declared": {
     "idempotent": true,
@@ -223,9 +223,9 @@
     }
   ],
   "evidenceDigest": "9500353c2a0285abb8113ab3bf88784f0766d4778a02813fe0e3dc00638b2679",
-  "createdAt": "2026-12-05T11:58:45.831Z",
-  "validUntil": "2026-12-06T11:58:45.831Z",
-  "sourceRunId": "run_refund_unsafe-v1_7_mxad01fr",
+  "createdAt": "2026-12-05T13:27:03.865Z",
+  "validUntil": "2026-12-06T13:27:03.865Z",
+  "sourceRunId": "run_refund_unsafe-v1_7_mxag5lfd",
   "provenance": "synthetic",
   "limitations": [
     "Synthetic controlled fixtures only; not evidence about arbitrary production APIs.",

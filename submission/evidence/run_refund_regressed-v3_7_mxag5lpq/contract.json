@@ -1,19 +1,19 @@
 {
   "formatVersion": "effectspec.v0.1",
-  "contractId": "28b55645c63e383c00e2e9b640d1246088bdb5f91873cb9e479593d345eea6fd",
+  "contractId": "c8830cae923cef9619f257e2d895177cb28d1fa55cc365489326b1242de46357",
   "scope": {
     "providerId": "effectspec.fixtures",
     "operationId": "issue_refund",
     "protocol": "http",
     "protocolVersion": "http/1.1",
-    "serviceVersion": "safe-v2",
-    "schemaDigest": "2b7c41d490f3683ec76514e722d2722ec7be02d58c28a446610d22a0a3e624a1",
+    "serviceVersion": "regressed-v3",
+    "schemaDigest": "931114464032eaabad66a18d3366eece655ad4a7dfa3ce41bc415ac3e46a56b9",
     "adapterDigest": "90e9a0b540e1856a45b3f00d6327a5f6c86f674c28ba6ace9322f8fb6572daf6",
     "inputClassDigest": "7301591a993f83c2d9a6864b5fe87842c7b3f5571d8c2041b375eafece01fd0b",
     "environmentId": "local-loopback-synthetic",
     "keyScope": "operation+target",
     "retentionTicks": 1000,
-    "consistencyModel": "eventual",
+    "consistencyModel": "unspecified",
     "inFlightBoundTicks": 30,
     "scenarioSuite": "core",
     "scenarioSuiteVersion": "v0.1",
@@ -37,14 +37,13 @@
     "evidenceSeeds": [
       7
     ],
-    "runId": "run_refund_safe-v2_7_mxad01jo",
-    "createdAt": "2026-12-05T11:58:45.972Z",
-    "validUntil": "2026-12-06T11:58:45.972Z"
+    "runId": "run_refund_regressed-v3_7_mxag5lpq",
+    "createdAt": "2026-12-05T13:27:04.238Z",
+    "validUntil": "2026-12-06T13:27:04.238Z"
   },
   "declared": {
     "idempotent": true,
-    "idempotency-key": "required",
-    "consistency-model": "eventual"
+    "note": "regressed build still declares idempotency"
   },
   "claims": [
     {
@@ -60,8 +59,8 @@
         "Concurrent calls interleave deterministically within the tested bound."
       ],
       "recommendation": "retry_same_key_permitted",
-      "scopeId": "fd9d4c4c9417e96a41a2dea48aad53a667c337e478f29513f4d3f61a6f4e9ffa",
-      "observedStatus": "verified_in_scope",
+      "scopeId": "ff690fae80e3db8abb82a0c0bc4ab8938f1a36f7722879d5f1f63192e4a1b1ae",
+      "observedStatus": "failed",
       "unknownReasons": [],
       "evidenceRefs": [
         "F01",
@@ -74,7 +73,10 @@
         "F05:at_most_one_effect",
         "F05:first_effect_correct"
       ],
-      "counterexampleRefs": []
+      "counterexampleRefs": [
+        "F02:at_most_one_effect",
+        "F05:at_most_one_effect"
+      ]
     },
     {
       "claimId": "C02",
@@ -86,7 +88,7 @@
         "Intent identity is carried by the key, not by payload equality."
       ],
       "recommendation": "reconcile_then_decide",
-      "scopeId": "fd9d4c4c9417e96a41a2dea48aad53a667c337e478f29513f4d3f61a6f4e9ffa",
+      "scopeId": "ff690fae80e3db8abb82a0c0bc4ab8938f1a36f7722879d5f1f63192e4a1b1ae",
       "observedStatus": "verified_in_scope",
       "unknownReasons": [],
       "evidenceRefs": [
@@ -108,7 +110,7 @@
         "The read path is available to the recovery policy."
       ],
       "recommendation": "reconcile_then_decide",
-      "scopeId": "fd9d4c4c9417e96a41a2dea48aad53a667c337e478f29513f4d3f61a6f4e9ffa",
+      "scopeId": "ff690fae80e3db8abb82a0c0bc4ab8938f1a36f7722879d5f1f63192e4a1b1ae",
       "observedStatus": "verified_in_scope",
       "unknownReasons": [],
       "evidenceRefs": [
@@ -135,7 +137,7 @@
         "Absence is observed independently at quiescence."
       ],
       "recommendation": "retry_same_key_permitted",
-      "scopeId": "fd9d4c4c9417e96a41a2dea48aad53a667c337e478f29513f4d3f61a6f4e9ffa",
+      "scopeId": "ff690fae80e3db8abb82a0c0bc4ab8938f1a36f7722879d5f1f63192e4a1b1ae",
       "observedStatus": "verified_in_scope",
       "unknownReasons": [],
       "evidenceRefs": [
@@ -160,15 +162,18 @@
         "The key is stable across the conflict attempt."
       ],
       "recommendation": "stop_unknown",
-      "scopeId": "fd9d4c4c9417e96a41a2dea48aad53a667c337e478f29513f4d3f61a6f4e9ffa",
-      "observedStatus": "verified_in_scope",
+      "scopeId": "ff690fae80e3db8abb82a0c0bc4ab8938f1a36f7722879d5f1f63192e4a1b1ae",
+      "observedStatus": "failed",
       "unknownReasons": [],
       "evidenceRefs": [
         "F06",
         "F06:effect_count_is_one",
         "F06:conflict_status_409"
       ],
-      "counterexampleRefs": []
+      "counterexampleRefs": [
+        "F06:effect_count_is_one",
+        "F06:conflict_status_409"
+      ]
     },
     {
       "claimId": "C06",
@@ -180,7 +185,7 @@
         "The request payload is valid and within the tested input class."
       ],
       "recommendation": "reconcile_then_decide",
-      "scopeId": "fd9d4c4c9417e96a41a2dea48aad53a667c337e478f29513f4d3f61a6f4e9ffa",
+      "scopeId": "ff690fae80e3db8abb82a0c0bc4ab8938f1a36f7722879d5f1f63192e4a1b1ae",
       "observedStatus": "verified_in_scope",
       "unknownReasons": [],
       "evidenceRefs": [
@@ -201,7 +206,7 @@
         "The same config and seed produce the same normalized logical digest."
       ],
       "recommendation": "reconcile_then_decide",
-      "scopeId": "fd9d4c4c9417e96a41a2dea48aad53a667c337e478f29513f4d3f61a6f4e9ffa",
+      "scopeId": "ff690fae80e3db8abb82a0c0bc4ab8938f1a36f7722879d5f1f63192e4a1b1ae",
       "observedStatus": "verified_in_scope",
       "unknownReasons": [],
       "evidenceRefs": [
@@ -216,10 +221,10 @@
       "counterexampleRefs": []
     }
   ],
-  "evidenceDigest": "aa0dc0a3c6d7cbb2b43aae9dc9dbf16219aa9336d50ddbcc012d10ec7ad3fa2c",
-  "createdAt": "2026-12-05T11:58:45.972Z",
-  "validUntil": "2026-12-06T11:58:45.972Z",
-  "sourceRunId": "run_refund_safe-v2_7_mxad01jo",
+  "evidenceDigest": "9500353c2a0285abb8113ab3bf88784f0766d4778a02813fe0e3dc00638b2679",
+  "createdAt": "2026-12-05T13:27:04.238Z",
+  "validUntil": "2026-12-06T13:27:04.238Z",
+  "sourceRunId": "run_refund_regressed-v3_7_mxag5lpq",
   "provenance": "synthetic",
   "limitations": [
     "Synthetic controlled fixtures only; not evidence about arbitrary production APIs.",
